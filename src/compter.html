@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="fr" data-theme="light">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Feuilles pour compter</title>
+    <meta
+      name="description"
+      content="Compter des objets et écrire le nombre, de 1 à 20, à imprimer."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Feuilles pour compter" />
+    <meta
+      property="og:description"
+      content="Compter des objets et écrire le nombre, de 1 à 20, à imprimer."
+    />
+    <link rel="icon" type="image/svg+xml" href="/assets/logo.svg" />
+  </head>
+  <body>
+    <nav class="topbar pico" id="topbar"></nav>
+    <div class="app">
+      <aside class="panel pico" aria-label="Réglages">
+        <details class="card" open>
+          <summary><h2>Nombres</h2></summary>
+          <div class="pair">
+            <label class="field" for="min"
+              >De
+              <input type="number" id="min" value="1" min="1" max="20" step="1" />
+            </label>
+            <label class="field" for="max"
+              >à
+              <input type="number" id="max" value="10" min="1" max="20" step="1" />
+            </label>
+          </div>
+          <label class="field" for="count"
+            >Nombre d'exercices
+            <input type="number" id="count" value="12" min="1" max="60" step="1" />
+          </label>
+          <input type="hidden" id="seed" value="1" />
+          <button type="button" class="action" id="renew">Nouvelle série</button>
+        </details>
+
+        <details class="card" open>
+          <summary><h2>Objets</h2></summary>
+          <div class="chips">
+            <button type="button" class="mini" data-pick="all">Tout</button>
+            <button type="button" class="mini" data-pick="none">Un seul</button>
+          </div>
+          <div id="objets" class="checks"></div>
+          <label class="check"><input type="checkbox" id="color" /> Objets en couleur</label>
+        </details>
+
+        <details class="card" open>
+          <summary><h2>Mise en page</h2></summary>
+          <div class="field">
+            <label for="layout">Disposition des objets</label>
+            <select id="layout" data-seg>
+              <option value="aligned">Alignés</option>
+              <option value="scatter">Éparpillés</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="answer">Case de réponse</label>
+            <select id="answer" data-seg>
+              <option value="box">Vide</option>
+              <option value="dots">Chiffre à repasser</option>
+              <option value="solution">Corrigé</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="perRow">Exercices par ligne</label>
+            <select id="perRow" data-seg>
+              <option value="2">2</option>
+              <option value="1">1</option>
+            </select>
+          </div>
+          <label class="field" for="size"
+            >Taille des objets (mm)
+            <input type="number" id="size" value="10" min="6" max="30" step="1" />
+          </label>
+        </details>
+      </aside>
+      <main class="preview"><div id="sheets"></div></main>
+    </div>
+    <script type="module" src="/tools/compter/main.js"></script>
+  </body>
+</html>
