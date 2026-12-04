@@ -11,7 +11,7 @@ import '../styles/print.css';
 import { initExport } from './export.js';
 import { initNav } from './nav.js';
 import { applyPage, pageSize } from './page.js';
-import { actionsCard, headerCard, initShare, readQuery, segmented } from './panel.js';
+import { actionsCard, printBar, headerCard, initShare, readQuery, segmented } from './panel.js';
 
 export const $ = (id) => document.getElementById(id);
 /** Valeur numérique d'un champ, `fallback` s'il est vide ou invalide. */
@@ -32,7 +32,7 @@ export const num = (id, fallback = 0) => parseFloat($(id).value) || fallback;
  */
 export function createTool({ id, fields = [], checks = [], state = {}, ready, render }) {
   initNav(id);
-  document.querySelector('.panel').append(headerCard(), actionsCard());
+  document.querySelector('.panel').append(headerCard(), actionsCard(), printBar());
   const F = [...fields, 'title', 'page'],
     C = [...checks, 'showName'],
     key = `hs-${id}`;

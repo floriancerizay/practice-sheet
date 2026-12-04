@@ -169,6 +169,23 @@ export function headerCard() {
   return card;
 }
 
+/** Barre d'impression toujours visible (collée en bas du panneau ; en bas de l'écran sur mobile). */
+export function printBar() {
+  const bar = el('div', 'print-bar');
+  bar.innerHTML = `
+    <button class="action jump" id="jump-preview" type="button">Aperçu ↓</button>
+    <button class="action primary" id="print" type="button">Imprimer / PDF</button>`;
+  bar.querySelector('#jump-preview').addEventListener('click', jumpToPreview);
+  return bar;
+}
+
+export function jumpToPreview() {
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  document
+    .querySelector('.preview, .stage')
+    ?.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' });
+}
+
 /** Bloc d'actions commun : format de la page, imprimer, lien de partage, exports SVG et PNG. */
 export function actionsCard() {
   const card = el('section', 'card actions');
@@ -182,7 +199,6 @@ export function actionsCard() {
       </select>
     </label>
     <div class="row">
-      <button class="action primary" id="print" type="button">Imprimer / PDF</button>
       <button class="action ghost" id="share" type="button">Copier le lien</button>
       <button class="action" id="export-svg" type="button">Exporter SVG</button>
       <button class="action" id="export-png" type="button">Exporter PNG</button>

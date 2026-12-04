@@ -5,6 +5,7 @@ import '../../styles/panel.css';
 import '../../styles/base.css';
 import './carte.css';
 import { initNav } from '../../shared/nav.js';
+import { jumpToPreview } from '../../shared/panel.js';
 import topo110 from 'world-atlas/countries-110m.json?url';
 import topo50 from 'world-atlas/countries-50m.json?url';
 import { CONTINENTS, REGIONS } from './data/countries.js';
@@ -155,6 +156,7 @@ function buildUI() {
   $('#z-in').onclick = () => view.zoomBy(1.6);
   $('#z-out').onclick = () => view.zoomBy(1 / 1.6);
   $('#z-center').onclick = () => view.recenter();
+  $('#jump-preview').onclick = jumpToPreview;
   $('#btn-print').onclick = () => {
     applyPage();
     window.print();

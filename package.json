@@ -2,7 +2,7 @@
   "name": "practice-sheet",
   "version": "1.0.0",
   "private": true,
-  "description": "Feuilles à imprimer pour parents et enseignants : écriture, formes, labyrinthes, lecture, carte du monde",
+  "description": "Feuilles à imprimer pour parents et enseignants : écriture, formes, compter, labyrinthes, lecture, carte du monde",
   "license": "MIT",
   "type": "module",
   "engines": {

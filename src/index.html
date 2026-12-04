@@ -6,20 +6,46 @@
     <title>Practice sheet – feuilles à imprimer</title>
     <meta
       name="description"
-      content="Feuilles à imprimer pour parents et enseignants : écriture, formes, labyrinthes, lecture, carte du monde."
+      content="Feuilles à imprimer pour parents et enseignants : écriture, formes, compter, labyrinthes, lecture, carte du monde."
     />
     <meta property="og:type" content="website" />
     <meta property="og:title" content="Practice sheet – feuilles à imprimer" />
     <meta
       property="og:description"
-      content="Feuilles à imprimer pour parents et enseignants : écriture, formes, labyrinthes, lecture, carte du monde."
+      content="Feuilles à imprimer pour parents et enseignants : écriture, formes, compter, labyrinthes, lecture, carte du monde."
     />
     <link rel="icon" type="image/svg+xml" href="/assets/logo.svg" />
   </head>
-  <body>
-    <nav class="topbar pico" id="topbar"></nav>
+  <body class="is-home">
+    <nav class="topbar pico" id="topbar" aria-label="Navigation principale">
+      <!--topbar-links-->
+    </nav>
     <main class="home pico">
-      <div class="tool-cards" id="cards"></div>
+      <header class="home-intro">
+        <div>
+          <h1>Des feuilles à imprimer, réglées pour l’enfant</h1>
+          <p>Pour chaque enfant : police, niveau et contenu sur mesure. Prête à imprimer en A4.</p>
+          <p class="trust">Sans compte, sans suivi : tout reste dans votre navigateur.</p>
+          <p class="resume" id="resume"></p>
+        </div>
+        <ol class="steps">
+          <li>
+            <span><strong>Choisir</strong> une feuille ci-dessous</span>
+          </li>
+          <li>
+            <span><strong>Régler</strong> : l’aperçu suit en direct</span>
+          </li>
+          <li>
+            <span><strong>Imprimer</strong> ou enregistrer en PDF</span>
+          </li>
+        </ol>
+      </header>
+      <ul class="tool-cards">
+        <!--tool-cards-->
+      </ul>
+      <footer class="home-foot">
+        <a href="licences.html">Licences</a> · Code sous licence MIT · Polices sous licence SIL OFL
+      </footer>
     </main>
     <script type="module" src="/home.js"></script>
   </body>

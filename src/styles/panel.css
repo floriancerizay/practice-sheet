@@ -52,7 +52,7 @@ a {
 }
 .panel {
   overflow-y: auto;
-  padding: 14px;
+  padding: 14px 14px 0; /* pas de marge basse : la barre d'impression collée va jusqu'au bord */
   display: flex;
   flex-direction: column;
   gap: 10px;
@@ -352,5 +352,46 @@ button {
   }
   .panel {
     overflow: visible;
+  }
+}
+
+/* barre d'impression : collée en bas du panneau, toujours à portée */
+.print-bar {
+  position: sticky;
+  bottom: 0;
+  z-index: 2;
+  display: flex;
+  gap: 8px;
+  margin: 0 -14px;
+  padding: 10px 14px;
+  background: #f8f4ea;
+  border-top: 1px solid var(--line);
+}
+.print-bar .action {
+  margin-top: 0;
+  width: auto;
+}
+.print-bar .primary {
+  flex: 1;
+  white-space: nowrap;
+}
+.print-bar .jump {
+  display: none;
+  flex: none;
+  white-space: nowrap;
+}
+@media screen and (max-width: 860px) {
+  /* sur mobile : barre fixe en bas de l'écran, avec un accès direct à l'aperçu */
+  .print-bar {
+    position: fixed;
+    inset: auto 0 0;
+    margin: 0;
+    box-shadow: 0 -4px 14px rgb(36 33 28 / 0.12);
+  }
+  .print-bar .jump {
+    display: block;
+  }
+  body {
+    padding-bottom: 4.5rem;
   }
 }

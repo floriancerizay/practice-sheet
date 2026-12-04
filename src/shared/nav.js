@@ -6,14 +6,44 @@ import logo from '../assets/logo.svg?url';
  * En mode mobile (CSS), les liens sont repliés derrière un bouton burger.
  */
 export function initNav(current) {
+  // dernier outil ouvert, gardé dans ce navigateur seulement (rien n'est envoyé) : l'accueil propose de reprendre
+  if (TOOLS.some((t) => t.id === current)) {
+    try {
+      localStorage.setItem('practice-sheet:last', current);
+    } catch {
+      /* stockage indisponible : sans importance */
+    }
+  }
   const nav = document.getElementById('topbar');
+  // lien d'évitement + titre de page (les outils n'en ont pas) pour clavier et lecteurs d'écran
+  const target = document.querySelector('main') ?? document.querySelector('.app');
+  if (target) {
+    target.id ||= 'contenu';
+    target.tabIndex = -1;
+    const skip = document.createElement('a');
+    skip.className = 'skip noprint';
+    skip.href = `#${target.id}`;
+    skip.textContent = 'Aller au contenu';
+    nav.before(skip);
+  }
+  const tool = TOOLS.find((t) => t.id === current);
+  if (tool && !document.querySelector('h1')) {
+    const h1 = document.createElement('h1');
+    h1.className = 'sr-only';
+    h1.textContent = tool.title;
+    nav.after(h1);
+  }
   const links = [{ id: 'accueil', href: 'index.html', label: 'Accueil' }, ...TOOLS];
   nav.replaceChildren();
+  nav.setAttribute('aria-label', 'Navigation principale');
   const brand = document.createElement('strong');
+  const home = document.createElement('a');
+  home.href = 'index.html';
   const mark = document.createElement('img');
   mark.src = logo;
   mark.alt = '';
-  brand.append(mark);
+  home.append(mark, 'Practice sheet');
+  brand.append(home);
 
   const toggle = document.createElement('button');
   toggle.type = 'button';

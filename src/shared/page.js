@@ -15,14 +15,23 @@ export const usableWidth = (page = pageSize()) => page.w - 2 * page.margin;
 /** Hauteur utile d'une feuille (sans l'en-tête), en mm. */
 export const usableHeight = (page = pageSize()) => page.h - 2 * page.margin;
 
-let current = PAGES[DEFAULT_PAGE].w;
+let current = { w: PAGES[DEFAULT_PAGE].w, h: PAGES[DEFAULT_PAGE].h };
 
-/** Aperçu à l'échelle : 1 si la feuille tient dans la zone, sinon réduit pour qu'elle tienne en largeur. */
-export function fitPreview(widthMm = current) {
+const mmToPx = (mm) => (mm * 96) / 25.4;
+
+/**
+ * Aperçu à l'échelle : 1 si la feuille tient dans la zone, sinon réduit pour qu'elle tienne.
+ * Sur ordinateur (panneau à côté de l'aperçu) la feuille doit tenir en entier, largeur et hauteur, sans défiler ;
+ * sur mobile (panneau au-dessus) elle est seulement ajustée en largeur.
+ */
+export function fitPreview({ w, h } = current) {
   const area = document.querySelector('.preview');
   if (!area) return;
-  const px = (widthMm * 96) / 25.4;
-  const zoom = Math.min(1, Math.max(0.3, (area.clientWidth - 32) / px));
+  const side = !matchMedia('(max-width: 860px)').matches;
+  // marges de l'aperçu autour de la feuille (le bas compte aussi l'espace sous la feuille)
+  const byWidth = (area.clientWidth - 32) / mmToPx(w);
+  const byHeight = side ? (area.clientHeight - 52) / mmToPx(h) : Infinity;
+  const zoom = Math.min(1, Math.max(0.25, Math.min(byWidth, byHeight)));
   document.documentElement.style.setProperty('--zoom', String(zoom));
 }
 
@@ -42,8 +51,8 @@ export function applyPage(key) {
     document.head.append(style);
   }
   style.textContent = `@page { size: ${w}mm ${h}mm; margin: 0; }`;
-  current = w;
-  fitPreview(w);
+  current = { w, h };
+  fitPreview(current);
 }
 
 if (typeof window !== 'undefined') window.addEventListener('resize', () => fitPreview());
